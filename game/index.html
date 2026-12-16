@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="stamp" aria-hidden="true">✉</div>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p id="scene-name">Spot the difference</p>
+      </div>
+    </div>
+    <div class="meters">
+      <div class="meter remain-meter">
+        <span class="meter-label">Differences left</span>
+        <strong id="remain-count">–</strong>
+        <span id="found-count" class="meter-sub">0 found</span>
+      </div>
+      <div class="meter">
+        <span class="meter-label">Time</span>
+        <strong id="timer">0:00</strong>
+        <span class="meter-sub" id="timer-sub">on the clock</span>
+      </div>
+      <div class="meter">
+        <span class="meter-label">Score</span>
+        <strong id="score">0</strong>
+        <span class="meter-sub" id="combo">combo ×1</span>
+      </div>
+      <div class="meter">
+        <span class="meter-label">Hints</span>
+        <strong id="hints">3</strong>
+        <span class="meter-sub">press H</span>
+      </div>
+    </div>
+    <nav class="controls" aria-label="Game controls">
+      <button id="btn-hint" type="button">💡 Hint</button>
+      <button id="btn-pause" type="button">⏸ Pause</button>
+      <button id="btn-sound" type="button">🔊 Sound</button>
+      <button id="btn-restart" type="button">↺ Restart</button>
+    </nav>
+  </header>
+
+  <section id="stage-wrap">
+    <canvas id="stage" width="1224" height="452" aria-label="Two near-identical postcards side by side. Click a difference on either postcard."></canvas>
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="card-kicker" id="card-kicker">A postcard pair</p>
+        <h2 id="card-title">Twin Postcards</h2>
+        <p id="card-body"></p>
+        <div id="card-stats"></div>
+        <div id="scene-picker"></div>
+        <button id="card-action" type="button">Start hunting</button>
+        <p class="keys">Mouse: click either postcard &nbsp;·&nbsp; Arrows / WASD: move the magnifier &nbsp;·&nbsp; Enter: check &nbsp;·&nbsp; Tab: switch postcard &nbsp;·&nbsp; H: hint &nbsp;·&nbsp; P: pause &nbsp;·&nbsp; M: mute</p>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer id="progress-bar">
+    <div id="pips" aria-label="Found differences"></div>
+    <p id="status-line">Two postcards, almost twins. Find every little lie between them.</p>
+    <div id="level-dots" aria-label="Postcards"></div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
